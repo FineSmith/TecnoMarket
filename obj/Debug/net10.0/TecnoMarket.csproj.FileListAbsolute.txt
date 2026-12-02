@@ -97,3 +97,15 @@ D:\Pagina Web Tecnomarket\TecnoMarket_Back\obj\Debug\net10.0\refint\TecnoMarket.
 D:\Pagina Web Tecnomarket\TecnoMarket_Back\obj\Debug\net10.0\TecnoMarket.pdb
 D:\Pagina Web Tecnomarket\TecnoMarket_Back\obj\Debug\net10.0\TecnoMarket.genruntimeconfig.cache
 D:\Pagina Web Tecnomarket\TecnoMarket_Back\obj\Debug\net10.0\ref\TecnoMarket.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify -p:UseAppHost=false\Microsoft.AspNetCore.OpenApi.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify -p:UseAppHost=false\Microsoft.OpenApi.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\appsettings.Development.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\appsettings.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.staticwebassets.endpoints.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.deps.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.runtimeconfig.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.pdb
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\Microsoft.AspNetCore.OpenApi.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\Microsoft.OpenApi.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\Verify\TecnoMarket.exe
