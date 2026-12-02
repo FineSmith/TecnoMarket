@@ -88,11 +88,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Semana06\\TecnoMarket\\TecnoMarket.csproj",
+      "projectUniqueName": "D:\\Pagina Web Tecnomarket\\TecnoMarket_Back\\TecnoMarket.csproj",
       "projectName": "TecnoMarket",
-      "projectPath": "D:\\Semana06\\TecnoMarket\\TecnoMarket.csproj",
+      "projectPath": "D:\\Pagina Web Tecnomarket\\TecnoMarket_Back\\TecnoMarket.csproj",
       "packagesPath": "C:\\Users\\JUNIOR\\.nuget\\packages\\",
-      "outputPath": "D:\\Semana06\\TecnoMarket\\obj\\",
+      "outputPath": "D:\\Pagina Web Tecnomarket\\TecnoMarket_Back\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\JUNIOR\\AppData\\Roaming\\NuGet\\NuGet.Config"

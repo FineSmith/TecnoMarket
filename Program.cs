@@ -16,6 +16,7 @@ public class Producto
     public decimal Descuento { get; set; }
     public string Imagen { get; set; } = "";
     public string Descripcion { get; set; } = "";
+    public string Specs { get; set; } = "";
 }
 
 public class Program
@@ -340,6 +341,51 @@ public class Program
                 Descuento = 10,
                 Imagen = "https://images.unsplash.com/photo-1598550476439-6847785fcea6",
                 Descripcion = "Silla gamer con soporte lumbar adaptativo 6D para largas sesiones"
+            },
+            new Producto
+            {
+                Id = 21,
+                Codigo = "MON003",
+                Nombre = "Monitor LG UltraGear 27\" QHD 240Hz OLED",
+                Categoria = "Monitores",
+                Marca = "LG",
+                Modelo = "27GR95QE-B OLED",
+                Garantia = "24 meses",
+                Precio = 2990.00m,
+                Stock = 5,
+                Descuento = 12,
+                Imagen = "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85",
+                Descripcion = "Monitor gaming OLED 27\" QHD con 240Hz, 0.03ms GTG y G-Sync"
+            },
+            new Producto
+            {
+                Id = 22,
+                Codigo = "TEC002",
+                Nombre = "Teclado Mecánico Keychron Q1 Pro RGB",
+                Categoria = "Periféricos",
+                Marca = "Keychron",
+                Modelo = "Q1 Pro 75% CNC",
+                Garantia = "12 meses",
+                Precio = 690.00m,
+                Stock = 11,
+                Descuento = 8,
+                Imagen = "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=85",
+                Descripcion = "Teclado mecánico custom 75% de aluminio CNC inalámbrico con perilla metálica y hot-swap"
+            },
+            new Producto
+            {
+                Id = 23,
+                Codigo = "LAP003",
+                Nombre = "Laptop ASUS ROG Strix G16 i9 / RTX 4060",
+                Categoria = "Laptops",
+                Marca = "ASUS",
+                Modelo = "ROG Strix G16 G614",
+                Garantia = "12 meses",
+                Precio = 6490.00m,
+                Stock = 4,
+                Descuento = 10,
+                Imagen = "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=85",
+                Descripcion = "Laptop gaming con Intel Core i9-13980HX, RTX 4060 8GB, 16GB DDR5 y pantalla 165Hz"
             }
         };
 
@@ -453,6 +499,7 @@ public class Program
             producto.Descuento = datos.Descuento;
             producto.Imagen = datos.Imagen;
             producto.Descripcion = datos.Descripcion;
+            producto.Specs = datos.Specs;
 
             return Results.Ok(producto);
         });

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "AOGwg3AgWB8=",
+  "dgSpecHash": "OZKHEy91kNg=",
   "success": true,
-  "projectFilePath": "D:\\Semana06\\TecnoMarket\\TecnoMarket.csproj",
+  "projectFilePath": "D:\\Pagina Web Tecnomarket\\TecnoMarket_Back\\TecnoMarket.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\JUNIOR\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
     "C:\\Users\\JUNIOR\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"

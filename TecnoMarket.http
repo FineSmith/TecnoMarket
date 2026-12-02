@@ -1,6 +1,55 @@
-@TecnoMarket_HostAddress = http://localhost:5057
+@TecnoMarket_HostAddress = http://localhost:10000
 
-GET {{TecnoMarket_HostAddress}}/weatherforecast/
+### Estado de la API
+GET {{TecnoMarket_HostAddress}}/
 Accept: application/json
 
-###
+### Consultar catálogo administrado por el backend
+GET {{TecnoMarket_HostAddress}}/api/productos
+Accept: application/json
+
+### Consultar un producto
+GET {{TecnoMarket_HostAddress}}/api/productos/1
+Accept: application/json
+
+### Crear producto (el backend asigna el ID)
+POST {{TecnoMarket_HostAddress}}/api/productos
+Content-Type: application/json
+
+{
+  "codigo": "QA-HTTP-001",
+  "nombre": "Producto de prueba",
+  "categoria": "Periféricos",
+  "marca": "TecnoMarket",
+  "modelo": "Demo",
+  "garantia": "12 meses",
+  "precio": 99.90,
+  "stock": 5,
+  "descuento": 0,
+  "imagen": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=85",
+  "descripcion": "Registro de prueba del catálogo",
+  "specs": "Especificaciones del producto"
+}
+
+### Editar el producto de prueba (asumiendo catálogo inicial de 23 productos)
+PUT {{TecnoMarket_HostAddress}}/api/productos/24
+Content-Type: application/json
+
+{
+  "id": 24,
+  "codigo": "QA-HTTP-001",
+  "nombre": "Producto de prueba actualizado",
+  "categoria": "Periféricos",
+  "marca": "TecnoMarket",
+  "modelo": "Demo",
+  "garantia": "12 meses",
+  "precio": 109.90,
+  "stock": 4,
+  "descuento": 0,
+  "imagen": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=85",
+  "descripcion": "Registro de prueba del catálogo",
+  "specs": "Especificaciones actualizadas"
+}
+
+### Eliminar el producto de prueba
+DELETE {{TecnoMarket_HostAddress}}/api/productos/24
