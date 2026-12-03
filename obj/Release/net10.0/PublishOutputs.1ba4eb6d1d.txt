@@ -1,0 +1,9 @@
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\TecnoMarket.exe
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\appsettings.Development.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\appsettings.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\TecnoMarket.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\TecnoMarket.deps.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\TecnoMarket.runtimeconfig.json
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\TecnoMarket.pdb
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\Microsoft.AspNetCore.OpenApi.dll
+D:\Pagina Web Tecnomarket\TecnoMarket_Back\bin\VerifyPublish\Microsoft.OpenApi.dll

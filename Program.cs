@@ -164,6 +164,39 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+        var publicApiUrl = Environment.GetEnvironmentVariable("PUBLIC_API_URL")?.Trim();
+        if (string.IsNullOrWhiteSpace(publicApiUrl))
+        {
+            var renderHostname = Environment.GetEnvironmentVariable("RENDER_EXTERNAL_HOSTNAME")?.Trim();
+            publicApiUrl = string.IsNullOrWhiteSpace(renderHostname)
+                ? $"http://localhost:{port}"
+                : $"https://{renderHostname}";
+        }
+
+        if (!Uri.TryCreate(publicApiUrl, UriKind.Absolute, out var publicApiUri) ||
+            (publicApiUri.Scheme != Uri.UriSchemeHttp && publicApiUri.Scheme != Uri.UriSchemeHttps))
+            throw new InvalidOperationException("PUBLIC_API_URL must be an absolute HTTP or HTTPS URL.");
+
+        var publicApiBaseUrl = publicApiUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
+        var productImagesDirectory = Path.Combine(
+            builder.Environment.ContentRootPath,
+            "wwwroot",
+            "images",
+            "products");
+
+        string ObtenerUrlImagenProducto(string? imagen)
+        {
+            if (string.IsNullOrWhiteSpace(imagen))
+                return "";
+
+            var nombreArchivo = Path.GetFileName(imagen.Trim().Replace('\\', '/'));
+            if (string.IsNullOrWhiteSpace(nombreArchivo) ||
+                !File.Exists(Path.Combine(productImagesDirectory, nombreArchivo)))
+                return imagen;
+
+            return $"{publicApiBaseUrl}/images/products/{Uri.EscapeDataString(nombreArchivo)}";
+        }
 
         builder.Services.AddOpenApi();
         builder.Services.AddCors(options =>
@@ -174,6 +207,7 @@ public class Program
 
         var app = builder.Build();
         app.UseCors("AllowAll");
+        app.UseStaticFiles();
         app.MapOpenApi(); // Disponible en /openapi/v1.json
 
         var firebaseProjectId = Environment.GetEnvironmentVariable("FIREBASE_PROJECT_ID") ?? "tecnomarket-pwa";
@@ -222,9 +256,17 @@ public class Program
 
         // Cargar desde Firestore al iniciar; si está vacío, sembrar datos iniciales en la nube
         var productos = (await firestore.CargarColeccionAsync<Producto>("productos")).OrderBy(p => p.Id).ToList();
-        if (productos.Count == 0)
+        var sembrarProductosIniciales = productos.Count == 0;
+        if (sembrarProductosIniciales)
         {
             productos = productosSeed;
+        }
+
+        foreach (var producto in productos)
+            producto.Imagen = ObtenerUrlImagenProducto(producto.Imagen);
+
+        if (sembrarProductosIniciales)
+        {
             foreach (var p in productos)
                 await firestore.GuardarDocumentoAsync("productos", $"prod-{p.Id}", p, new()
                 {
@@ -282,6 +324,7 @@ public class Program
                 return Results.BadRequest(new { mensaje = "Código y nombre son obligatorios." });
             if (nuevo.Precio < 0 || nuevo.Stock < 0 || nuevo.Descuento < 0 || nuevo.Descuento > 100)
                 return Results.BadRequest(new { mensaje = "Valores numéricos fuera de rango." });
+            nuevo.Imagen = ObtenerUrlImagenProducto(nuevo.Imagen);
 
             lock (syncLock)
             {
@@ -311,7 +354,7 @@ public class Program
                 producto.Precio = datos.Precio;
                 producto.Stock = datos.Stock;
                 producto.Descuento = datos.Descuento;
-                producto.Imagen = datos.Imagen;
+                producto.Imagen = ObtenerUrlImagenProducto(datos.Imagen);
                 producto.Descripcion = datos.Descripcion;
             }
             await firestore.GuardarDocumentoAsync("productos", $"prod-{producto.Id}", producto, CamposProducto(producto));
@@ -470,7 +513,6 @@ public class Program
             });
         });
 
-        var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
         var host = builder.Environment.IsDevelopment() ? "localhost" : "0.0.0.0";
         app.Run($"http://{host}:{port}");
     }
